@@ -373,7 +373,23 @@ function draw() {
     let y = lerp(posizioniInizialiY[i], orbitaY, progresso);
     let dimensione = lerp(dimensioneIniziale, dimensioni[i], progresso);
     let inclinazione;
-    if (i === parole.length - 1) {
+    if (i === 0) {
+      // all'inizio della spirale, stimo la tangente dai due punti successivi
+      let angoloSuccessivo = angoloSpirale + scartiAngolari[i + 1];
+      let angoloDopoSuccessivo = angoloSpirale + scartiAngolari[i + 2];
+      let xSuccessivo =
+        larghezzaTela / 2 + raggi[i + 1] * cos(angoloSuccessivo);
+      let ySuccessivo =
+        altezzaTela / 2 + raggi[i + 1] * sin(angoloSuccessivo);
+      let xDopoSuccessivo =
+        larghezzaTela / 2 + raggi[i + 2] * cos(angoloDopoSuccessivo);
+      let yDopoSuccessivo =
+        altezzaTela / 2 + raggi[i + 2] * sin(angoloDopoSuccessivo);
+      inclinazione = atan2(
+        -3 * orbitaY + 4 * ySuccessivo - yDopoSuccessivo,
+        -3 * orbitaX + 4 * xSuccessivo - xDopoSuccessivo
+      );
+    } else if (i === parole.length - 1) {
       // all'estremità, stimo la tangente proseguendo la curva dai due punti precedenti
       let angoloPrecedente = angoloSpirale + scartiAngolari[i - 1];
       let angoloPrimaDelPrecedente = angoloSpirale + scartiAngolari[i - 2];
@@ -392,8 +408,8 @@ function draw() {
         3 * orbitaX - 4 * xPrecedente + xPrimaDelPrecedente
       );
     } else {
-      let indicePrecedente = max(i - 1, 0);
-      let indiceSuccessivo = min(i + 1, parole.length - 1);
+      let indicePrecedente = i - 1;
+      let indiceSuccessivo = i + 1;
       let angoloPrecedente =
         angoloSpirale + scartiAngolari[indicePrecedente];
       let angoloSuccessivo =
