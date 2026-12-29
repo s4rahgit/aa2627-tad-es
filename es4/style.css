@@ -15,5 +15,5 @@ body {
 
 canvas {
   display: block;
-  cursor: url('bomboletta.svg') 25 4, crosshair;
+  cursor: crosshair;
 }
